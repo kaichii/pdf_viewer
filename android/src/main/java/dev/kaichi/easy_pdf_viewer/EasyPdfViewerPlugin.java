@@ -66,8 +66,7 @@ public class EasyPdfViewerPlugin implements FlutterPlugin, MethodCallHandler {
                     public void run() {
                         switch (call.method) {
                             case "getNumberOfPages":
-                                final String numResult = getNumberOfPages((String) call.argument("filePath"),
-                                        (boolean) call.argument("clearCacheDir"));
+                                final String numResult = getNumberOfPages((String) call.argument("filePath"), (boolean) call.argument("clearCacheDir"));
                                 mainThreadHandler.post(new Runnable() {
                                     @Override
                                     public void run() {
@@ -153,8 +152,7 @@ public class EasyPdfViewerPlugin implements FlutterPlugin, MethodCallHandler {
         String fileNameOnly = getFileNameFromPath(name);
         File file;
         try {
-            @SuppressLint("DefaultLocale")
-            String fileName = String.format("%s-%d.png", fileNameOnly, page);
+            @SuppressLint("DefaultLocale") String fileName = String.format("%s-%d.png", fileNameOnly, page);
             file = File.createTempFile(fileName, null, instance.getApplicationContext().getCacheDir());
             FileOutputStream out = new FileOutputStream(file);
             bmp.compress(Bitmap.CompressFormat.PNG, 100, out);
