@@ -33,7 +33,7 @@ class PDFDocument {
     try {
       var pageCount = await _channel.invokeMethod('getNumberOfPages',
           {'filePath': file.path, 'clearCacheDir': clearPreviewCache});
-      document.count = document.count = int.parse(pageCount);
+      document.count = document.count = _safeParseInt(pageCount);
     } catch (e) {
       throw Exception('Error reading PDF!');
     }
@@ -62,7 +62,7 @@ class PDFDocument {
     try {
       var pageCount = await _channel.invokeMethod('getNumberOfPages',
           {'filePath': f.path, 'clearCacheDir': clearPreviewCache});
-      document.count = document.count = int.parse(pageCount);
+      document.count = document.count = _safeParseInt(pageCount);
     } catch (e) {
       throw Exception('Error reading PDF!');
     }
@@ -141,7 +141,7 @@ class PDFDocument {
     try {
       var pageCount = await _channel.invokeMethod('getNumberOfPages',
           {'filePath': file.path, 'clearCacheDir': clearPreviewCache});
-      document.count = document.count = int.parse(pageCount);
+      document.count = document.count = _safeParseInt(pageCount);
     } catch (e) {
       throw Exception('Error reading PDF!');
     }
@@ -220,5 +220,16 @@ class PDFDocument {
         onZoomChanged: onZoomChanged,
       );
     }).asStream() as Stream<PDFPage?>;
+  }
+static int _safeParseInt(String input) {
+    const easternArabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    const western = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+    for (int i = 0; i < 10; i++) {
+      input = input.replaceAll(easternArabic[i], western[i]);
+      input = input.replaceAll(persian[i], western[i]);
+    }
+    return int.parse(input);
   }
 }
