@@ -23,7 +23,7 @@ apply plugin: 'com.android.library'
 
 android {
     namespace "dev.kaichi.easy_pdf_viewer"
-    compileSdkVersion 34
+    compileSdkVersion 36
 
     defaultConfig {
         minSdkVersion 16
